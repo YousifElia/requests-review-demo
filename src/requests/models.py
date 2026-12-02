@@ -1144,7 +1144,7 @@ class Response:
     def raise_for_status(self) -> None:
         """Raises :class:`HTTPError`, if one occurred."""
 
-        http_error_msg = ""
+        message = ""
         if isinstance(self.reason, bytes):
             # We attempt to decode utf-8 first because some servers
             # choose to localize their reason strings. If the string
@@ -1158,17 +1158,17 @@ class Response:
             reason = self.reason
 
         if 400 <= self.status_code < 500:
-            http_error_msg = (
+            message = (
                 f"{self.status_code} Client Error: {reason} for url: {self.url}"
             )
 
         elif 500 <= self.status_code < 600:
-            http_error_msg = (
+            message = (
                 f"{self.status_code} Server Error: {reason} for url: {self.url}"
             )
 
-        if http_error_msg:
-            raise HTTPError(http_error_msg, response=self)
+        if message:
+            raise HTTPError(message, response=self)
 
     def close(self) -> None:
         """Releases the connection back to the pool. Once this method has been
