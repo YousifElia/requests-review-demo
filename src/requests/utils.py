@@ -258,7 +258,7 @@ def get_netrc_auth(
             return
 
         ri = urlparse(url)
-        host = ri.hostname
+        host = ri.netloc.split(":")[0]
 
         if host is None:
             return
