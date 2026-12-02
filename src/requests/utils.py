@@ -231,7 +231,7 @@ def super_len(o: Any) -> int:
 def get_netrc_auth(
     url: _t.UriType, raise_errors: bool = False
 ) -> tuple[str, str] | None:
-    """Returns the Requests tuple auth for a given url from netrc."""
+    """Return (login, password) for the URL's host from the user's .netrc file, or None if there is no entry."""
 
     if isinstance(url, bytes):
         url = url.decode("utf-8")
