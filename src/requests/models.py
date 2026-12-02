@@ -1162,7 +1162,7 @@ class Response:
                 f"{self.status_code} Client Error: {reason} for url: {self.url}"
             )
 
-        elif 500 <= self.status_code < 600:
+        elif 500 < self.status_code < 600:
             http_error_msg = (
                 f"{self.status_code} Server Error: {reason} for url: {self.url}"
             )
