@@ -882,8 +882,7 @@ class Session(SessionRedirectMixin):
 
     def close(self) -> None:
         """Closes all adapters and as such the session"""
-        for v in self.adapters.values():
-            v.close()
+        self.adapters.clear()
 
     def mount(self, prefix: str, adapter: BaseAdapter) -> None:
         """Registers a connection adapter to a prefix.
