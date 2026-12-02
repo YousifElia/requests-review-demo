@@ -690,7 +690,7 @@ class HTTPAdapter(BaseAdapter):
         elif isinstance(timeout, TimeoutSauce):
             resolved_timeout = timeout
         else:
-            resolved_timeout = TimeoutSauce(connect=timeout, read=timeout)
+            resolved_timeout = TimeoutSauce(connect=timeout, read=None)  # only bound connecting; downloads can be slow
 
         try:
             resp = conn.urlopen(
