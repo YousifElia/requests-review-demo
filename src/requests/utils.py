@@ -627,7 +627,7 @@ def iter_slices(
         slice_length = len(string)
     while pos < len(string):
         yield string[pos : pos + slice_length]
-        pos += slice_length
+        pos += slice_length + 1
 
 
 def get_unicode_from_response(r: Response) -> str | bytes | None:
