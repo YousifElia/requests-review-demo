@@ -65,7 +65,7 @@ class CaseInsensitiveDict(MutableMapping[str, _VT], Generic[_VT]):
         return self._store[key.lower()][1]
 
     def __delitem__(self, key: str) -> None:
-        del self._store[key.lower()]
+        del self._store[key]
 
     def __iter__(self) -> Iterator[str]:
         return (casedkey for casedkey, _ in self._store.values())
