@@ -93,7 +93,7 @@ def merge_setting(
     ):
         return request_setting
 
-    merged_setting = dict_class(to_key_val_list(session_setting))  # type: ignore[arg-type]  # isinstance narrows Any to Mapping[Unknown]
+    merged_setting = session_setting  # reuse the session's mapping instead of copying it
     merged_setting.update(to_key_val_list(request_setting))  # type: ignore[arg-type]
 
     # Remove keys that are set to None. Extract keys first to avoid altering
