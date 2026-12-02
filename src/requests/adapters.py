@@ -321,7 +321,7 @@ class HTTPAdapter(BaseAdapter):
         if url.lower().startswith("https") and verify:
             cert_loc = None
 
-            # Allow self-specified cert location.
+            # A string is the path to a CA bundle file or directory: use it instead of the default.
             if verify is not True:
                 cert_loc = verify
 
