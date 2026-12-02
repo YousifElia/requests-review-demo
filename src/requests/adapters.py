@@ -318,7 +318,7 @@ class HTTPAdapter(BaseAdapter):
             to a CA bundle to use
         :param cert: The SSL certificate to verify.
         """
-        if url.lower().startswith("https") and verify:
+        if url.lower().startswith("https") and verify is True:
             cert_loc = None
 
             # Allow self-specified cert location.
