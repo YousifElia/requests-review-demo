@@ -375,16 +375,12 @@ class SessionRedirectMixin:
         """
         method = prepared_request.method
 
-        # https://tools.ietf.org/html/rfc7231#section-6.4.4
-        if response.status_code == codes.see_other and method != "HEAD":
+        # 303 (https://tools.ietf.org/html/rfc7231#section-6.4.4) and, doing what
+        # the browsers do despite the standards, 302: both become a GET.
+        if response.status_code in (codes.see_other, codes.found) and method != "HEAD":
             method = "GET"
 
-        # Do what the browsers do, despite standards...
-        # First, turn 302s into GETs.
-        if response.status_code == codes.found and method != "HEAD":
-            method = "GET"
-
-        # Second, if a POST is responded to with a 301, turn it into a GET.
+        # If a POST is responded to with a 301, turn it into a GET.
         # This bizarre behaviour is explained in Issue 1704.
         if response.status_code == codes.moved and method == "POST":
             method = "GET"
