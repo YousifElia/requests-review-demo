@@ -852,9 +852,7 @@ def should_bypass_proxies(url: str, no_proxy: str | None) -> bool:
 
             for host in no_proxy_hosts:
                 host = host.lstrip(".")
-                if hostname == host or host_with_port == host:
-                    return True
-                host = "." + host
+                # endswith() also covers an exact match and any subdomain
                 if hostname.endswith(host) or host_with_port.endswith(host):
                     return True
 
