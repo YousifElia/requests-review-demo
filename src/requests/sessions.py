@@ -352,9 +352,6 @@ class SessionRedirectMixin:
         scheme = urlparse(prepared_request.url).scheme
         new_proxies = resolve_proxies(prepared_request, proxies, self.trust_env)
 
-        if "Proxy-Authorization" in headers:
-            del headers["Proxy-Authorization"]
-
         try:
             username, password = get_auth_from_url(new_proxies[scheme])
         except KeyError:
