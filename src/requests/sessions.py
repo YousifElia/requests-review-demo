@@ -322,8 +322,8 @@ class SessionRedirectMixin:
         url = prepared_request.url
 
         if "Authorization" in headers and self.should_strip_auth(original_url, url):
-            # If we get redirected to a new host, we should strip out any
-            # authentication headers.
+            # The redirect goes to another host, or changes scheme or port in a
+            # way should_strip_auth doesn't allow: don't send the credentials.
             del headers["Authorization"]
 
         # .netrc might have more auth for us on our new host.
