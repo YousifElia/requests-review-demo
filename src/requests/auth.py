@@ -8,7 +8,6 @@ This module contains the authentication handlers for Requests.
 from __future__ import annotations
 
 import hashlib
-import os
 import re
 import threading
 import time
@@ -232,7 +231,6 @@ class HTTPDigestAuth(AuthBase):
         s = str(self._thread_local.nonce_count).encode("utf-8")
         s += nonce.encode("utf-8")
         s += time.ctime().encode("utf-8")
-        s += os.urandom(8)
 
         cnonce = hashlib.sha1(s, usedforsecurity=False).hexdigest()[:16]
         if _algorithm == "MD5-SESS":
