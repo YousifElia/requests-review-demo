@@ -602,11 +602,9 @@ def stream_decode_response_unicode(
 
     decoder = codecs.getincrementaldecoder(r.encoding)(errors="replace")
     for chunk in iterator:
-        rv = decoder.decode(chunk)
-        if rv:
+        if rv := decoder.decode(chunk):
             yield rv
-    rv = decoder.decode(b"", final=True)
-    if rv:
+    if rv := decoder.decode(b"", final=True):
         yield rv
 
 
