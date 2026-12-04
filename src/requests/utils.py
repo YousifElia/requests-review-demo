@@ -1074,14 +1074,10 @@ def get_auth_from_url(url: str) -> tuple[str, str]:
     :rtype: (str,str)
     """
     parsed = urlparse(url)
-
-    try:
-        # except handles parsed.username/password being None
-        auth = (unquote(parsed.username), unquote(parsed.password))  # type: ignore[arg-type]
-    except (AttributeError, TypeError):
-        auth = ("", "")
-
-    return auth
+    username, password = parsed.username, parsed.password
+    if username is None or password is None:
+        return ("", "")
+    return (unquote(username), unquote(password))
 
 
 def check_header_validity(header: tuple[str | bytes, str | bytes]) -> None:
