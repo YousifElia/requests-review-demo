@@ -745,7 +745,7 @@ def dotted_netmask(mask: int) -> str:
 
     :rtype: str
     """
-    bits = 0xFFFFFFFF ^ (1 << 32 - mask) - 1
+    bits = 0xFFFFFFFF ^ ((1 << (32 - mask)) - 1)
     return socket.inet_ntoa(struct.pack(">I", bits))
 
 
