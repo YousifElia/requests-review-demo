@@ -180,8 +180,8 @@ class SessionRedirectMixin:
         ):
             return False
 
-        # Standard case: root URI must match
-        return changed_port or changed_scheme
+        # Standard case: same host and port keep the credentials
+        return changed_port
 
     def resolve_redirects(
         self,
