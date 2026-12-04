@@ -54,7 +54,6 @@ from .compat import (
     proxy_bypass_environment,  # type: ignore[attr-defined]  # https://github.com/python/cpython/issues/145331
     quote,
     str,
-    unquote,
     urlparse,
     urlunparse,
 )
@@ -1077,7 +1076,7 @@ def get_auth_from_url(url: str) -> tuple[str, str]:
 
     try:
         # except handles parsed.username/password being None
-        auth = (unquote(parsed.username), unquote(parsed.password))  # type: ignore[arg-type]
+        auth = (parsed.username, parsed.password)  # urlparse already decodes these
     except (AttributeError, TypeError):
         auth = ("", "")
 
