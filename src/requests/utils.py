@@ -562,7 +562,7 @@ def _parse_content_type_header(header: str) -> tuple[str, dict[str, Any]]:
         if param and (idx := param.find("=")) != -1:
             key = param[:idx].strip(strip_chars)
             value = param[idx + 1 :].strip(strip_chars)
-            params_dict[key.lower()] = value
+            params_dict[key] = value
     return content_type, params_dict
 
 
