@@ -376,7 +376,7 @@ class SessionRedirectMixin:
         method = prepared_request.method
 
         # https://tools.ietf.org/html/rfc7231#section-6.4.4
-        if response.status_code == codes.see_other and method != "HEAD":
+        if response.status_code == codes.see_other and method == "POST":
             method = "GET"
 
         # Do what the browsers do, despite standards...
