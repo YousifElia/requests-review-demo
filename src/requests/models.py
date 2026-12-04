@@ -168,13 +168,12 @@ class RequestEncodingMixin:
                 if isinstance(vs, basestring) or not hasattr(vs, "__iter__"):
                     vs = [vs]
                 for v in vs:
-                    if v is not None:
-                        result.append(
-                            (
-                                k.encode("utf-8") if isinstance(k, str) else k,
-                                v.encode("utf-8") if isinstance(v, str) else v,
-                            )
+                    result.append(
+                        (
+                            k.encode("utf-8") if isinstance(k, str) else k,
+                            v.encode("utf-8") if isinstance(v, str) else v,
                         )
+                    )
             return urlencode(result, doseq=True)
         else:
             return data  # type: ignore[return-value]  # unreachable for valid _t.DataType
