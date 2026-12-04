@@ -1007,14 +1007,14 @@ class Response:
         .. note:: This method is not reentrant safe.
         """
 
-        pending: str | bytes | None = None
+        partial_line: str | bytes | None = None
 
         for chunk in self.iter_content(
             chunk_size=chunk_size, decode_unicode=decode_unicode
         ):
-            if pending is not None:
+            if partial_line is not None:
                 # TODO: remove cast after iter_lines rewrite
-                chunk = cast("str | bytes", pending + chunk)
+                chunk = cast("str | bytes", partial_line + chunk)
 
             if delimiter:
                 lines = chunk.split(delimiter)  # type: ignore[arg-type]
@@ -1022,14 +1022,14 @@ class Response:
                 lines = chunk.splitlines()
 
             if lines and lines[-1] and chunk and lines[-1][-1] == chunk[-1]:
-                pending = lines.pop()
+                partial_line = lines.pop()
             else:
-                pending = None
+                partial_line = None
 
             yield from lines
 
-        if pending is not None:
-            yield pending
+        if partial_line is not None:
+            yield partial_line
 
     @property
     def content(self) -> bytes:
