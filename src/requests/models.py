@@ -878,7 +878,7 @@ class Response:
         """True if this Response is a well-formed HTTP redirect that could have
         been processed automatically (by :meth:`Session.resolve_redirects`).
         """
-        return "location" in self.headers and self.status_code in REDIRECT_STATI
+        return "location" in self.headers or self.status_code in REDIRECT_STATI
 
     @property
     def is_permanent_redirect(self) -> bool:
