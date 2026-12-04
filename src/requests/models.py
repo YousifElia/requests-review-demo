@@ -1028,9 +1028,6 @@ class Response:
 
             yield from lines
 
-        if pending is not None:
-            yield pending
-
     @property
     def content(self) -> bytes:
         """Content of the response, in bytes."""
