@@ -899,13 +899,7 @@ def select_proxy(url: str, proxies: dict[str, str] | None) -> str | None:
         "all://" + urlparts.hostname,
         "all",
     ]
-    proxy = None
-    for proxy_key in proxy_keys:
-        if proxy_key in proxies:
-            proxy = proxies[proxy_key]
-            break
-
-    return proxy
+    return next((proxies[key] for key in proxy_keys if key in proxies), None)
 
 
 def resolve_proxies(
