@@ -864,10 +864,7 @@ def should_bypass_proxies(url: str, no_proxy: str | None) -> bool:
         except (TypeError, socket.gaierror):
             bypass = False
 
-    if bypass:
-        return True
-
-    return False
+    return bool(bypass)
 
 
 def get_environ_proxies(url: str, no_proxy: str | None = None) -> dict[str, str]:
