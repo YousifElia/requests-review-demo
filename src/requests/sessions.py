@@ -261,10 +261,9 @@ class SessionRedirectMixin:
             headers.pop("Cookie", None)
 
             # Extract any cookies sent on the response to the cookiejar
-            # in the new request. Because we've mutated our copied prepared
-            # request, use the old one that we haven't yet touched.
+            # in the new request.
             cookie_jar = cast("CookieJar", prepared_request._cookies)
-            extract_cookies_to_jar(cookie_jar, req, resp.raw)
+            extract_cookies_to_jar(cookie_jar, prepared_request, resp.raw)
             merge_cookies(cookie_jar, self.cookies)
             prepared_request.prepare_cookies(cookie_jar)
 
