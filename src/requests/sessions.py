@@ -247,7 +247,7 @@ class SessionRedirectMixin:
             self.rebuild_method(prepared_request, resp)
 
             # https://github.com/psf/requests/issues/1084
-            if resp.status_code not in (
+            if resp.status_code in (
                 codes.temporary_redirect,
                 codes.permanent_redirect,
             ):
