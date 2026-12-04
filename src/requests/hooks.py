@@ -43,6 +43,6 @@ def dispatch_hook(
             hook_list = [hook_list]
         for hook in hook_list:
             _hook_data = hook(hook_data, **kwargs)
-            if _hook_data is not None:
+            if _hook_data:
                 hook_data = _hook_data
     return hook_data
