@@ -735,7 +735,7 @@ def address_in_network(ip: str, net: str) -> bool:
     netaddr, bits = net.split("/")
     netmask = struct.unpack("=L", socket.inet_aton(dotted_netmask(int(bits))))[0]
     network = struct.unpack("=L", socket.inet_aton(netaddr))[0] & netmask
-    return (ipaddr & netmask) == (network & netmask)
+    return (ipaddr & netmask) == network  # network is already masked above
 
 
 def dotted_netmask(mask: int) -> str:
