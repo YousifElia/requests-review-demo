@@ -49,7 +49,6 @@ from .exceptions import (
     SSLError,
 )
 from .models import Response
-from .structures import CaseInsensitiveDict
 from .utils import (
     DEFAULT_CA_BUNDLE_PATH,
     get_auth_from_url,
@@ -378,8 +377,8 @@ class HTTPAdapter(BaseAdapter):
         # Fallback to None if there's no status_code, for whatever reason.
         response.status_code = getattr(resp, "status", None)  # type: ignore[assignment]
 
-        # Make headers case-insensitive.
-        response.headers = CaseInsensitiveDict(getattr(resp, "headers", {}))
+        # A plain dict: header lookups are on the hot path for API clients.
+        response.headers = dict(getattr(resp, "headers", {}))
 
         # Set encoding.
         response.encoding = get_encoding_from_headers(response.headers)
