@@ -378,7 +378,8 @@ class HTTPAdapter(BaseAdapter):
         response.status_code = getattr(resp, "status", None)  # type: ignore[assignment]
 
         # A plain dict: header lookups are on the hot path for API clients.
-        response.headers = dict(getattr(resp, "headers", {}))
+        from requests.utils import CaseInsensitiveDict
+        response.headers = CaseInsensitiveDict(getattr(resp, "headers", {}))
 
         # Set encoding.
         response.encoding = get_encoding_from_headers(response.headers)
